@@ -1,0 +1,9 @@
+# Temporary Office / OS / Python files
+~$*.xlsx
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+.env.local
+.vercel

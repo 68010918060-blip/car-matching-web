@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMatch TH — ระบบจับคู่รถยนต์อัจฉริยะ (Toyota • Honda • Mazda)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Prompt', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <!-- Supabase JS v2 (pinned UMD build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <!-- SheetJS for browser-side .xlsx import & export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body class="bg-[#f7f7f5] text-zinc-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (Minimal Light) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-zinc-900 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13l2-5a2 2 0 011.9-1.3h10.2a2 2 0 011.9 1.3l2 5M3 13v5a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-5M3 13h18M7 16h.01M17 16h.01" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-base tracking-tight text-zinc-900 whitespace-nowrap">AutoMatch TH</span>
+              <span class="hidden 2xl:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-normal bg-zinc-100 text-zinc-600 whitespace-nowrap">Toyota · Honda · Mazda</span>
+            </div>
+            <p class="text-[11px] text-zinc-500 hidden 2xl:block truncate">ประเมินความสามารถในการผ่อนชำระและจับคู่รถยนต์</p>
+          </div>
+        </div>
+
+        <!-- Navigation Links (Desktop) -->
+        <div id="desktop-nav-wrap" class="hidden">
+          <nav id="main-nav" class="hidden lg:flex items-center gap-1 bg-zinc-100 p-1 rounded-xl border border-zinc-200/70 shrink-0">
+            <button data-tab="dashboard" class="nav-tab active px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer">
+              จับคู่รถยนต์
+            </button>
+            <button data-tab="profile" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer">
+              ข้อมูลการเงิน
+            </button>
+            <button data-tab="saved" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
+              <span>รายการที่บันทึก</span>
+              <span id="nav-saved-count" class="px-1.5 py-0.5 rounded-full text-[11px] bg-zinc-900 text-white font-medium leading-none">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Right Tools -->
+        <div class="flex items-center gap-2 shrink-0">
+          <input type="file" id="xlsx-file-input" accept=".xlsx,.xls" class="hidden" />
+          <button id="btn-import-xlsx" type="button" title="นำเข้าไฟล์ฐานข้อมูล (.xlsx)"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white hover:bg-zinc-50 text-zinc-700 border border-zinc-200 whitespace-nowrap transition cursor-pointer">
+            <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12" />
+            </svg>
+            <span class="hidden md:inline">นำเข้า .xlsx</span>
+            <span class="md:hidden">.xlsx</span>
+          </button>
+
+          <button id="btn-supabase-settings" type="button" title="ตั้งค่าการเชื่อมต่อ Supabase"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-zinc-50 text-zinc-600 border border-zinc-200 whitespace-nowrap transition cursor-pointer">
+            <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+            <span id="db-status-label" class="hidden xl:inline">Local Seed</span>
+          </button>
+
+          <div id="user-header-area" class="hidden items-center gap-2.5 pl-2.5 border-l border-zinc-200 shrink-0">
+            <div class="hidden sm:block text-right max-w-[140px]">
+              <div id="header-user-name" class="text-xs font-medium text-zinc-900 leading-tight truncate"></div>
+              <div id="header-user-id" class="text-[11px] text-zinc-500 leading-tight"></div>
+            </div>
+            <button id="btn-logout" type="button"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 border border-zinc-200 whitespace-nowrap transition cursor-pointer">
+              ออกจากระบบ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Nav -->
+      <div id="mobile-nav-wrap" class="hidden">
+        <div id="mobile-nav" class="flex lg:hidden pb-2.5 pt-1 items-center gap-1.5 overflow-x-auto">
+          <button data-tab="dashboard" class="nav-tab active flex-1 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer">
+            จับคู่รถยนต์
+          </button>
+          <button data-tab="profile" class="nav-tab flex-1 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer">
+            ข้อมูลการเงิน
+          </button>
+          <button data-tab="saved" class="nav-tab flex-1 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>รายการที่บันทึก</span>
+            <span id="mobile-saved-count" class="px-1.5 rounded-full text-[10px] bg-zinc-900 text-white">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- Auth / Welcome Screen (Clean Editorial Minimal) -->
+    <section id="auth-section" class="minimal-canvas min-h-[calc(100vh-4rem)] py-10 sm:py-14 px-4 sm:px-6 lg:px-8 flex items-center">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Intro + Demo Users -->
+        <div class="lg:col-span-6 space-y-6 pt-2">
+          <div class="space-y-3">
+            <p class="text-xs font-medium uppercase tracking-widest text-zinc-500">
+              Toyota · Honda · Mazda
+            </p>
+            <h1 class="text-3xl sm:text-4xl font-semibold text-zinc-900 leading-snug tracking-tight">
+              เลือกรถยนต์ที่พอดีกับรายได้<br />และรูปแบบการใช้งานของคุณ
+            </h1>
+            <p class="text-zinc-600 text-sm sm:text-base leading-relaxed max-w-lg">
+              คำนวณค่างวดรายเดือนจากเงินเดือน ภาระหนี้ และงบดาวน์จริง พร้อมจัดลำดับรุ่นที่เหมาะสม เปรียบเทียบข้อมูล และบันทึกเก็บไว้ดูย้อนหลังได้ทันที
+            </p>
+          </div>
+
+          <!-- Sample Accounts Card -->
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div>
+                <h2 class="text-sm font-semibold text-zinc-900">ทดลองใช้งานด้วยบัญชีตัวอย่าง</h2>
+                <p class="text-xs text-zinc-500">ข้อมูลสมาชิกจากตาราง <code class="text-zinc-700">users</code></p>
+              </div>
+              <button id="btn-quick-usr001" type="button"
+                class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+                เข้าใช้ทันที USR-001 (กิตติพงศ์)
+              </button>
+            </div>
+            <div id="demo-users-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Auth Card -->
+        <div class="lg:col-span-6">
+          <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm overflow-hidden max-w-md mx-auto">
+            <div class="grid grid-cols-2 bg-zinc-100 p-1 m-5 rounded-xl">
+              <button id="auth-tab-login" type="button" class="auth-mode-btn active py-2 rounded-lg text-sm font-medium transition cursor-pointer">
+                เข้าสู่ระบบ
+              </button>
+              <button id="auth-tab-register" type="button" class="auth-mode-btn py-2 rounded-lg text-sm font-medium transition cursor-pointer">
+                สมัครสมาชิกใหม่
+              </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="px-6 pb-6 pt-1 space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-zinc-700 mb-1.5">อีเมล</label>
+                <input id="login-email" type="email" required placeholder="kittipong.w@example.com"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-700 mb-1.5">รหัสผ่าน</label>
+                <input id="login-password" type="password" required placeholder="กรอกรหัสผ่าน (บัญชีตัวอย่างใช้ demo1234)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10" />
+              </div>
+              <p id="login-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+              <button type="submit"
+                class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm transition cursor-pointer">
+                เข้าสู่ระบบ
+              </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="hidden px-6 pb-6 pt-1 space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-zinc-700 mb-1">ชื่อ-นามสกุล *</label>
+                  <input id="reg-name" type="text" required placeholder="เช่น สมชาย ใจดี"
+                    class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zinc-700 mb-1">เบอร์โทรศัพท์</label>
+                  <input id="reg-phone" type="tel" placeholder="081-xxx-xxxx"
+                    class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-zinc-700 mb-1">อีเมล *</label>
+                  <input id="reg-email" type="email" required placeholder="name@example.com"
+                    class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zinc-700 mb-1">รหัสผ่าน (4+ ตัว) *</label>
+                  <input id="reg-password" type="password" minlength="4" required placeholder="••••••"
+                    class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 pt-1">
+                <div>
+                  <label class="block text-[11px] font-medium text-zinc-600 mb-1">เงินเดือน (บาท)</label>
+                  <input id="reg-income" type="number" min="0" value="35000" required
+                    class="w-full px-2.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-zinc-600 mb-1">ภาระหนี้/เดือน</label>
+                  <input id="reg-debt" type="number" min="0" value="0" required
+                    class="w-full px-2.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-zinc-600 mb-1">งบดาวน์ (บาท)</label>
+                  <input id="reg-down" type="number" min="0" value="120000" required
+                    class="w-full px-2.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+                </div>
+              </div>
+              <p id="register-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+              <button type="submit"
+                class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm transition cursor-pointer">
+                สร้างบัญชีและเริ่มจับคู่รถ
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Workspace -->
+    <div id="app-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5 pb-28">
+
+      <!-- TAB 1: MATCHING DASHBOARD -->
+      <section id="tab-dashboard" class="space-y-5">
+        <!-- Minimal Summary Card -->
+        <div class="bg-white rounded-2xl border border-zinc-200 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-zinc-500 mb-1">
+                <span>โปรไฟล์การเงิน</span>
+                <span>·</span>
+                <span id="dash-user-badge" class="text-zinc-800 font-medium"></span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-semibold text-zinc-900 tracking-tight">ผลลัพธ์การจับคู่รถยนต์</h1>
+              <p id="dash-pref-summary" class="text-xs sm:text-sm text-zinc-500 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="bg-zinc-100 border border-zinc-200/70 rounded-xl p-1 flex items-center gap-1">
+                <span class="text-xs text-zinc-500 px-2">ผ่อน:</span>
+                <button data-months="60" class="quick-months-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">60 ด.</button>
+                <button data-months="72" class="quick-months-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">72 ด.</button>
+                <button data-months="84" class="quick-months-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">84 ด.</button>
+              </div>
+              <button id="btn-goto-profile" type="button"
+                class="px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-medium border border-zinc-200 transition cursor-pointer">
+                แก้ไขการเงิน / ความต้องการ
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Clean KPI Blocks -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-zinc-100">
+            <div class="bg-[#f7f7f5] rounded-xl p-3.5 border border-zinc-200/60">
+              <div class="text-xs text-zinc-500">เงินเดือน / ภาระหนี้</div>
+              <div id="kpi-income-debt" class="text-base sm:text-lg font-semibold mt-0.5 text-zinc-900">-</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">บาท / เดือน</div>
+            </div>
+            <div class="bg-emerald-50/60 rounded-xl p-3.5 border border-emerald-200/70">
+              <div class="text-xs text-emerald-800">ค่างวดสูงสุดที่แนะนำ/เดือน</div>
+              <div id="kpi-max-installment" class="text-lg sm:text-xl font-semibold mt-0.5 text-emerald-800">-</div>
+              <div class="text-[11px] text-emerald-700/70 mt-0.5">สูตร (เงินเดือน × 40%) - หนี้</div>
+            </div>
+            <div class="bg-[#f7f7f5] rounded-xl p-3.5 border border-zinc-200/60">
+              <div class="text-xs text-zinc-500">งบเงินดาวน์ &amp; ระยะผ่อน</div>
+              <div id="kpi-down-months" class="text-base sm:text-lg font-semibold mt-0.5 text-zinc-900">-</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">ดอกเบี้ยมาตรฐาน 2.75% / ปี</div>
+            </div>
+            <div class="bg-[#f7f7f5] rounded-xl p-3.5 border border-zinc-200/60">
+              <div class="text-xs text-zinc-500">รุ่นที่อยู่ในงบแนะนำ</div>
+              <div id="kpi-affordable-count" class="text-base sm:text-lg font-semibold mt-0.5 text-zinc-900">-</div>
+              <div id="kpi-total-cars" class="text-[11px] text-zinc-400 mt-0.5">จากทั้งหมด 35 รุ่น</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters & Controls -->
+        <div class="bg-white rounded-2xl p-4 border border-zinc-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Pills -->
+            <div id="brand-filter-group" class="flex flex-wrap items-center gap-1.5">
+              <button data-brand="ALL" class="brand-pill active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer">ทั้งหมด</button>
+              <button data-brand="Toyota" class="brand-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer">Toyota</button>
+              <button data-brand="Honda" class="brand-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer">Honda</button>
+              <button data-brand="Mazda" class="brand-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer">Mazda</button>
+            </div>
+
+            <!-- Search & Sort -->
+            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+              <div class="relative flex-1 sm:w-52">
+                <input id="filter-search" type="text" placeholder="ค้นหารุ่นรถ..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl border border-zinc-200 text-xs sm:text-sm bg-[#f7f7f5] focus:bg-white focus:outline-none focus:border-zinc-900" />
+                <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+              </div>
+              <select id="filter-body" class="px-3 py-2 rounded-xl border border-zinc-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-zinc-900">
+                <option value="ALL">ทุกตัวถัง</option>
+                <option value="Eco Car / Sedan">Eco Car / Sedan</option>
+                <option value="Eco Car / Hatchback">Eco Car / Hatchback</option>
+                <option value="Sedan">Sedan</option>
+                <option value="SUV / Crossover">SUV / Crossover</option>
+                <option value="MPV 7 ที่นั่ง">MPV 7 ที่นั่ง</option>
+                <option value="SUV / PPV 7 ที่นั่ง">SUV / PPV 7 ที่นั่ง</option>
+                <option value="รถกระบะ">รถกระบะ</option>
+              </select>
+              <select id="filter-status" class="px-3 py-2 rounded-xl border border-zinc-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-zinc-900">
+                <option value="ALL">ทุกสถานะการเงิน</option>
+                <option value="comfortable">ผ่อนสบาย (&le; 30%)</option>
+                <option value="moderate">ผ่อนพอดีตัว (31%-40%)</option>
+                <option value="over">เกินงบแนะนำ (&gt; 40%)</option>
+              </select>
+              <select id="filter-sort" class="px-3 py-2 rounded-xl border border-zinc-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-zinc-900">
+                <option value="score_desc">เรียง: Match Score สูงสุด</option>
+                <option value="installment_asc">เรียง: ค่างวดต่ำไปสูง</option>
+                <option value="price_asc">เรียง: ราคาต่ำไปสูง</option>
+                <option value="price_desc">เรียง: ราคาสูงไปต่ำ</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-zinc-500 pt-2 border-t border-zinc-100 flex-wrap gap-2">
+            <span id="results-count-text">กำลังแสดง 0 รุ่น</span>
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>ผ่อนสบาย (&le; 30%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>ผ่อนพอดีตัว (31–40%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>เกินงบแนะนำ (&gt; 40%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cars Grid -->
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 2: FINANCIAL & PREFERENCES PROFILE -->
+      <section id="tab-profile" class="hidden max-w-3xl mx-auto">
+        <div class="bg-white rounded-2xl border border-zinc-200 overflow-hidden">
+          <div class="px-6 py-5 border-b border-zinc-200 flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-semibold text-zinc-900">ข้อมูลการเงินและความต้องการรถยนต์</h2>
+              <p class="text-xs sm:text-sm text-zinc-500 mt-0.5">ปรับปรุงข้อมูลได้ตลอดเวลา ระบบจะคำนวณค่างวดและ Match Score ใหม่ทันที</p>
+            </div>
+            <div class="bg-[#f7f7f5] px-4 py-2 rounded-xl border border-zinc-200 text-right">
+              <div class="text-[11px] text-zinc-500">ค่างวดสูงสุดที่แนะนำ</div>
+              <div id="profile-live-max" class="text-base font-semibold text-emerald-700">-</div>
+            </div>
+          </div>
+
+          <form id="preferences-form" class="p-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-zinc-700 mb-1.5">รายได้ต่อเดือน / เงินเดือน (บาท)</label>
+                <input id="pref-income" type="number" min="0" step="1000" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-zinc-700 mb-1.5">ภาระหนี้ผ่อนต่อเดือนที่มีอยู่ (บาท)</label>
+                <input id="pref-debt" type="number" min="0" step="500" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-zinc-700 mb-1.5">งบประมาณเงินดาวน์ (บาท)</label>
+                <input id="pref-down" type="number" min="0" step="10000" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-zinc-700 mb-1.5">ระยะเวลาผ่อนชำระ</label>
+                <select id="pref-months" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white focus:outline-none focus:border-zinc-900">
+                  <option value="60">60 เดือน (5 ปี)</option>
+                  <option value="72">72 เดือน (6 ปี)</option>
+                  <option value="84">84 เดือน (7 ปี)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-zinc-700 mb-1.5">ประเภทรถที่ต้องการ</label>
+                <select id="pref-body" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white focus:outline-none focus:border-zinc-900">
+                  <option value="ไม่จำกัด">ไม่จำกัด</option>
+                  <option value="Eco Car / Sedan">Eco Car / Sedan</option>
+                  <option value="Eco Car / Hatchback">Eco Car / Hatchback</option>
+                  <option value="Sedan">Sedan</option>
+                  <option value="SUV / Crossover">SUV / Crossover</option>
+                  <option value="MPV 7 ที่นั่ง">MPV 7 ที่นั่ง</option>
+                  <option value="SUV / PPV 7 ที่นั่ง">SUV / PPV 7 ที่นั่ง</option>
+                  <option value="รถกระบะ">รถกระบะ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-zinc-700 mb-1.5">ระบบเชื้อเพลิงที่ต้องการ</label>
+                <select id="pref-fuel" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white focus:outline-none focus:border-zinc-900">
+                  <option value="ไม่จำกัด">ไม่จำกัด</option>
+                  <option value="น้ำมันล้วน (เบนซิน)">น้ำมันล้วน (เบนซิน)</option>
+                  <option value="น้ำมันล้วน (ดีเซล)">น้ำมันล้วน (ดีเซล)</option>
+                  <option value="ไฮบริด (HEV / e:HEV)">ไฮบริด (HEV / e:HEV)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-zinc-700 mb-2">สไตล์การขับขี่ / การใช้งาน (เลือกได้หลายข้อ)</label>
+              <div id="usage-style-chips" class="flex flex-wrap gap-2 mb-2.5">
+                <button type="button" data-style="ประหยัดน้ำมัน" class="style-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">ประหยัดน้ำมัน</button>
+                <button type="button" data-style="ขับในเมืองคล่องตัว" class="style-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">ขับในเมืองคล่องตัว</button>
+                <button type="button" data-style="ขับสนุกช่วงล่างแน่น" class="style-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">ขับสนุกช่วงล่างแน่น</button>
+                <button type="button" data-style="เน้นครอบครัว/บรรทุก" class="style-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">เน้นครอบครัว/บรรทุก</button>
+              </div>
+              <input id="pref-usage" type="text" placeholder="เช่น ประหยัดน้ำมัน, ขับในเมืองคล่องตัว"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-3 border-t border-zinc-100">
+              <button type="button" id="btn-cancel-profile" class="px-4 py-2 rounded-xl text-sm font-medium text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">
+                กลับไปหน้าจับคู่รถ
+              </button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-medium transition cursor-pointer">
+                บันทึกข้อมูลและคำนวณใหม่
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: SAVED MATCHES -->
+      <section id="tab-saved" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold text-zinc-900">รายการรถยนต์ที่บันทึกไว้ (<span id="saved-header-count">0</span> รายการ)</h2>
+            <p class="text-xs sm:text-sm text-zinc-500 mt-0.5">ข้อมูลจากตาราง <code class="text-zinc-700 font-medium">saved_matches</code></p>
+          </div>
+          <div>
+            <button id="btn-export-xlsx" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-medium transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              ส่งออกเป็นไฟล์ Excel
+            </button>
+          </div>
+        </div>
+
+        <div id="saved-matches-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating Compare Bar -->
+  <div id="compare-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl bg-white/95 backdrop-blur-md text-zinc-900 rounded-2xl shadow-lg border border-zinc-200 p-3.5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-medium text-zinc-600">เปรียบเทียบ (<span id="compare-count">0</span>/3):</span>
+        <div id="compare-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-clear-compare" type="button" class="px-3 py-1.5 rounded-xl text-xs text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition cursor-pointer">
+          ล้างรายการ
+        </button>
+        <button id="btn-open-compare" type="button" class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+          เปรียบเทียบ Side-by-Side
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/40 backdrop-blur-sm p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-5xl w-full shadow-xl border border-zinc-200 overflow-hidden my-8">
+      <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-zinc-900">เปรียบเทียบรถยนต์แบบ Side-by-Side</h3>
+          <p class="text-xs text-zinc-500">เทียบราคา ค่างวด สเปค และสถานะทางการเงินสูงสุด 3 คัน</p>
+        </div>
+        <button data-close-modal="compare-modal" class="p-2 rounded-xl hover:bg-zinc-100 text-zinc-500 cursor-pointer">✕</button>
+      </div>
+      <div id="compare-modal-body" class="p-4 sm:p-6 overflow-x-auto">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote / Test Drive Modal -->
+  <div id="quote-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/40 backdrop-blur-sm p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl border border-zinc-200 overflow-hidden my-8">
+      <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-zinc-900">ขอใบเสนอราคา / นัดทดลองขับ</h3>
+          <p id="quote-car-subtitle" class="text-xs text-zinc-500"></p>
+        </div>
+        <button data-close-modal="quote-modal" class="p-2 rounded-xl hover:bg-zinc-100 text-zinc-500 cursor-pointer">✕</button>
+      </div>
+      <form id="quote-form" class="p-6 space-y-4">
+        <div id="quote-summary-box" class="bg-[#f7f7f5] border border-zinc-200 rounded-xl p-3.5 text-xs space-y-1"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-700 mb-1">ประเภทคำขอ</label>
+            <select id="quote-type" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm bg-white">
+              <option value="ขอใบเสนอราคา + นัดทดลองขับ">ขอใบเสนอราคา + นัดทดลองขับ</option>
+              <option value="ขอใบเสนอราคาอย่างเดียว">ขอใบเสนอราคาอย่างเดียว</option>
+              <option value="นัดทดลองขับที่โชว์รูม">นัดทดลองขับที่โชว์รูม</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-700 mb-1">วันที่สะดวก</label>
+            <input id="quote-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-700 mb-1">ชื่อผู้ติดต่อ</label>
+            <input id="quote-name" type="text" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-700 mb-1">เบอร์โทรติดต่อ</label>
+            <input id="quote-phone" type="tel" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-700 mb-1">โชว์รูม / จังหวัดที่สะดวก</label>
+          <input id="quote-branch" type="text" required value="กรุงเทพฯ และปริมณฑล (สาขาใกล้บ้าน)"
+            class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+        </div>
+        <div id="quote-confirmation" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-4 text-xs space-y-1"></div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="quote-modal" class="px-4 py-2 rounded-xl text-sm text-zinc-600 hover:bg-zinc-100 cursor-pointer">ปิด</button>
+          <button id="quote-submit-btn" type="submit" class="px-5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-medium cursor-pointer">
+            ยืนยันส่งคำขอ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Supabase Settings Modal -->
+  <div id="supabase-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/40 backdrop-blur-sm p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl border border-zinc-200 overflow-hidden my-8">
+      <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-zinc-900">การเชื่อมต่อฐานข้อมูล Supabase</h3>
+          <p class="text-xs text-zinc-500">สลับระหว่างโหมด Local Seed และ Supabase ได้ตลอดเวลา</p>
+        </div>
+        <button data-close-modal="supabase-modal" class="p-2 rounded-xl hover:bg-zinc-100 text-zinc-500 cursor-pointer">✕</button>
+      </div>
+      <form id="supabase-form" class="p-6 space-y-4">
+        <div class="bg-[#f7f7f5] border border-zinc-200 rounded-xl p-3.5 text-xs text-zinc-600 space-y-1">
+          <p class="font-medium text-zinc-900">ขั้นตอนเชื่อมต่อ Supabase:</p>
+          <p>1. รันไฟล์ <code class="text-zinc-900">supabase/schema.sql</code> และ <code class="text-zinc-900">supabase/seed.sql</code> ใน SQL Editor</p>
+          <p>2. วาง <strong>Project URL</strong> และ <strong>Publishable Key</strong> ด้านล่าง (หรือตั้งค่าใน <code class="text-zinc-900">assets/js/config.js</code>)</p>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-700 mb-1">Supabase Project URL</label>
+          <input id="sb-url-input" type="url" placeholder="https://xxxxx.supabase.co"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-700 mb-1">Supabase Publishable Key</label>
+          <input id="sb-key-input" type="text" placeholder="sb_publishable_..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+        </div>
+        <div id="sb-test-result" class="hidden text-xs rounded-xl p-3"></div>
+        <div class="flex items-center justify-between gap-2 pt-2 flex-wrap">
+          <button type="button" id="btn-sb-disconnect" class="px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-600 bg-zinc-100 hover:bg-zinc-200 cursor-pointer">
+            ใช้โหมด Local Seed
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-sb-seed" class="px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-700 bg-white hover:bg-zinc-50 border border-zinc-200 cursor-pointer">
+              อัปโหลด Seed ขึ้น Supabase
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-medium cursor-pointer">
+              เชื่อมต่อและบันทึก
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Footer -->
+  <footer class="bg-white text-zinc-500 text-xs py-5 px-4 border-t border-zinc-200 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>AutoMatch TH · ระบบจับคู่รถยนต์ Toyota, Honda และ Mazda</span>
+      <span>Vercel Static + Supabase PostgreSQL</span>
+    </div>
+  </footer>
+
+  <!-- Modular App Scripts -->
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/matching.js"></script>
+  <script src="./assets/js/db.js"></script>
+  <script src="./assets/js/excel.js"></script>
+  <script src="./assets/js/ui.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

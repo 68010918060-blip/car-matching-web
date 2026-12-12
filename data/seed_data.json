@@ -1,0 +1,709 @@
+{
+  "users": [
+    {
+      "user_id": "USR-001",
+      "full_name": "กิตติพงศ์ วัฒนากูล",
+      "email": "kittipong.w@example.com",
+      "password_hash": "$2b$12$K9x8mN2pL4qR7sT1vW3yZuA5bC6dE8fG0hI2jK4lM6nO8pQ0rS2tU",
+      "phone": "081-234-5678",
+      "created_at": "2026-10-01 09:15:22"
+    },
+    {
+      "user_id": "USR-002",
+      "full_name": "ณัฐธิดา เจริญสุข",
+      "email": "natthida.j@example.com",
+      "password_hash": "$2b$12$P1q2R3s4T5u6V7w8X9y0ZaB1cD2eF3gH4iJ5kL6mN7oP8qR9sT0uV",
+      "phone": "089-876-5432",
+      "created_at": "2026-10-05 14:30:10"
+    },
+    {
+      "user_id": "USR-003",
+      "full_name": "ธนากร สิริโชติ",
+      "email": "thanakorn.s@example.com",
+      "password_hash": "$2b$12$M9n8B7v6C5x4Z3a2S1d0FgH9jK8lP7oI6uY5tR4eW3qA2sD1fG0hJ",
+      "phone": "092-345-6789",
+      "created_at": "2026-10-12 11:05:45"
+    },
+    {
+      "user_id": "USR-004",
+      "full_name": "ปิยะพร วงศ์สุวรรณ",
+      "email": "piyaporn.w@example.com",
+      "password_hash": "$2b$12$L0k9J8h7G6f5D4s3A2p1OiU9yT8rE7wQ6aS5dF4gH3jK2lZ1xC0vB",
+      "phone": "086-555-1234",
+      "created_at": "2026-10-18 16:45:00"
+    },
+    {
+      "user_id": "USR-005",
+      "full_name": "ศุภชัย รัตนไพศาล",
+      "email": "supachai.r@example.com",
+      "password_hash": "$2b$12$Z1x2C3v4B5n6M7a8S9d0FgH1jK2lP3oI4uY5tR6eW7qA8sD9fG0hJ",
+      "phone": "095-999-8877",
+      "created_at": "2026-11-02 10:20:33"
+    },
+    {
+      "user_id": "USR-006",
+      "full_name": "ชลธิชา อินทรกำแหง",
+      "email": "chonthicha.i@example.com",
+      "password_hash": "$2b$12$Q1w2E3r4T5y6U7i8O9p0AsD1fG2hJ3kL4zX5cV6bN7mQ8wE9rT0yU",
+      "phone": "084-321-9876",
+      "created_at": "2026-11-10 19:12:05"
+    },
+    {
+      "user_id": "USR-007",
+      "full_name": "วรพล บุญญฤทธิ์",
+      "email": "worapol.b@example.com",
+      "password_hash": "$2b$12$A9s8D7f6G5h4J3k2L1z0XcV9bN8mQ7wE6rT5yU4iO3pA2sD1fG0hJ",
+      "phone": "091-777-4321",
+      "created_at": "2026-11-22 13:50:18"
+    },
+    {
+      "user_id": "USR-008",
+      "full_name": "พิมพ์ชนก แก้วมณี",
+      "email": "pimchanok.k@example.com",
+      "password_hash": "$2b$12$E5r4T3y2U1i0O9p8A7s6DfG5hJ4kL3zX2cV1bN0mQ9wE8rT7yU6iO",
+      "phone": "088-444-5656",
+      "created_at": "2026-12-01 08:40:59"
+    }
+  ],
+  "user_preferences": [
+    {
+      "pref_id": "PREF-001",
+      "user_id": "USR-001",
+      "monthly_income": 28000,
+      "existing_debt": 0,
+      "down_payment_budget": 100000,
+      "preferred_body_type": "Eco Car / Sedan",
+      "usage_style": "ประหยัดน้ำมัน, ขับในเมืองคล่องตัว",
+      "fuel_preference": "น้ำมันล้วน (เบนซิน)"
+    },
+    {
+      "pref_id": "PREF-002",
+      "user_id": "USR-002",
+      "monthly_income": 45000,
+      "existing_debt": 5000,
+      "down_payment_budget": 180000,
+      "preferred_body_type": "SUV / Crossover",
+      "usage_style": "ประหยัดน้ำมัน, ขับในเมืองคล่องตัว",
+      "fuel_preference": "ไฮบริด (HEV / e:HEV)"
+    },
+    {
+      "pref_id": "PREF-003",
+      "user_id": "USR-003",
+      "monthly_income": 65000,
+      "existing_debt": 12000,
+      "down_payment_budget": 250000,
+      "preferred_body_type": "Sedan",
+      "usage_style": "ขับสนุกช่วงล่างแน่น",
+      "fuel_preference": "ไม่จำกัด"
+    },
+    {
+      "pref_id": "PREF-004",
+      "user_id": "USR-004",
+      "monthly_income": 35000,
+      "existing_debt": 3000,
+      "down_payment_budget": 120000,
+      "preferred_body_type": "MPV 7 ที่นั่ง",
+      "usage_style": "เน้นครอบครัว/บรรทุก",
+      "fuel_preference": "น้ำมันล้วน (เบนซิน)"
+    },
+    {
+      "pref_id": "PREF-005",
+      "user_id": "USR-005",
+      "monthly_income": 85000,
+      "existing_debt": 15000,
+      "down_payment_budget": 350000,
+      "preferred_body_type": "SUV / Crossover",
+      "usage_style": "ขับสนุกช่วงล่างแน่น, เน้นครอบครัว/บรรทุก",
+      "fuel_preference": "ไม่จำกัด"
+    },
+    {
+      "pref_id": "PREF-006",
+      "user_id": "USR-006",
+      "monthly_income": 25000,
+      "existing_debt": 0,
+      "down_payment_budget": 80000,
+      "preferred_body_type": "Eco Car / Hatchback",
+      "usage_style": "ประหยัดน้ำมัน, ขับในเมืองคล่องตัว",
+      "fuel_preference": "น้ำมันล้วน (เบนซิน)"
+    },
+    {
+      "pref_id": "PREF-007",
+      "user_id": "USR-007",
+      "monthly_income": 50000,
+      "existing_debt": 8000,
+      "down_payment_budget": 150000,
+      "preferred_body_type": "รถกระบะ",
+      "usage_style": "เน้นครอบครัว/บรรทุก",
+      "fuel_preference": "น้ำมันล้วน (ดีเซล)"
+    },
+    {
+      "pref_id": "PREF-008",
+      "user_id": "USR-008",
+      "monthly_income": 110000,
+      "existing_debt": 20000,
+      "down_payment_budget": 400000,
+      "preferred_body_type": "SUV / PPV 7 ที่นั่ง",
+      "usage_style": "เน้นครอบครัว/บรรทุก",
+      "fuel_preference": "ไม่จำกัด"
+    }
+  ],
+  "cars": [
+    {
+      "car_id": "toy-01",
+      "brand": "Toyota",
+      "model_name": "Yaris ATIV",
+      "sub_model": "1.2 Sport",
+      "price": 549000,
+      "body_type": "Eco Car / Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "คุ้มค่าที่สุดในกลุ่ม ออปชันความปลอดภัยครบตั้งแต่รุ่นเริ่มต้น ศูนย์บริการเยอะ",
+      "image_url": "https://static.wixstatic.com/media/02f3a1_6e46d5cf240d40dab52878ea7000ead9~mv2.png/v1/fit/w_328,h_205,q_90,enc_avif,quality_auto/02f3a1_6e46d5cf240d40dab52878ea7000ead9~mv2.png"
+    },
+    {
+      "car_id": "toy-02",
+      "brand": "Toyota",
+      "model_name": "Yaris ATIV",
+      "sub_model": "1.2 Smart",
+      "price": 594000,
+      "body_type": "Eco Car / Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "เพิ่มจอสัมผัส 9 นิ้ว รองรับ Apple CarPlay และระบบความปลอดภัย Toyota Safety Sense",
+      "image_url": "https://static.wixstatic.com/media/02f3a1_58be9ce79b074096bf6a65be2ec0a5fb~mv2.png/v1/fit/w_328,h_205,q_90,enc_avif,quality_auto/02f3a1_58be9ce79b074096bf6a65be2ec0a5fb~mv2.png"
+    },
+    {
+      "car_id": "toy-03",
+      "brand": "Toyota",
+      "model_name": "Yaris ATIV",
+      "sub_model": "1.2 Premium Luxury",
+      "price": 699000,
+      "body_type": "Eco Car / Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ภายในหรูหราเกินราคา กล้องมองรอบคัน 360 องศา ระบบช่วยขับขี่ครบครัน",
+      "image_url": "https://www.toyotakhonkaen.com/wp-content/uploads/2022/08/Attitude-Black-Mica.png"
+    },
+    {
+      "car_id": "toy-04",
+      "brand": "Toyota",
+      "model_name": "Yaris Hatchback",
+      "sub_model": "1.2 Smart",
+      "price": 619000,
+      "body_type": "Eco Car / Hatchback",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "คล่องตัวสูง จอดง่าย เก็บสัมภาระด้านท้ายได้ยืดหยุ่น พับเบาะเรียบได้",
+      "image_url": "https://www.toyota.co.th/media/product/series/colors/v/yaris/39/622b675c0b59333a2a19086ee16810642a00038425ef885c8fb8f0aae6bed015.webp"
+    },
+    {
+      "car_id": "toy-05",
+      "brand": "Toyota",
+      "model_name": "Yaris Cross",
+      "sub_model": "HEV Smart",
+      "price": 789000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "ไฮบริด (HEV)",
+      "seats": 5,
+      "highlights": "SUV ไฮบริดประหยัดน้ำมันสูงสุด ยกสูงลุยน้ำท่วมขังในเมืองได้ดี",
+      "image_url": "https://www.toyota.co.th/media/product/series/grades/v/yariscross/58/e70f4785e6a0094ed36bd9fc9226677a9ebb71c9a05ac87de3380d4a59a0d828.webp"
+    },
+    {
+      "car_id": "toy-06",
+      "brand": "Toyota",
+      "model_name": "Yaris Cross",
+      "sub_model": "HEV Premium Luxury",
+      "price": 899000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "ไฮบริด (HEV)",
+      "seats": 5,
+      "highlights": "หลังคา Panoramic แบบเปิด-ปิดได้ ฝาท้ายไฟฟ้า Kick Sensor กล้อง 360 องศา",
+      "image_url": "https://www.toyota.co.th/media/product/series/grades/v/yariscross/58/f3e4a64dcb2b6afa83585ebd81b463c271265383cf2e4aa99df4bd0a07933928.webp"
+    },
+    {
+      "car_id": "toy-07",
+      "brand": "Toyota",
+      "model_name": "Corolla Altis",
+      "sub_model": "1.8 Sport",
+      "price": 979000,
+      "body_type": "Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ช่วงล่างอิสระปีกนกคู่ นุ่มหนึบ ทนทาน ดูแลรักษาง่าย เหมาะวิ่งทางไกล",
+      "image_url": "https://www.toyota.co.th/media/product/series/grades/v/altis/22/5f0fbe1e416093cf97e2656d995cd2218503b95a25a3b8d8ab096cb4e6e8b875.webp"
+    },
+    {
+      "car_id": "toy-08",
+      "brand": "Toyota",
+      "model_name": "Corolla Altis",
+      "sub_model": "HEV GR Sport",
+      "price": 1129000,
+      "body_type": "Sedan",
+      "fuel_type": "ไฮบริด (HEV)",
+      "seats": 5,
+      "highlights": "ช่วงล่างจูนพิเศษแบบ GR Sport เกาะถนนเยี่ยม ประหยัดน้ำมันทั้งในเมืองและทางไกล",
+      "image_url": "https://toyotasummit.co.th/assets/images/newcar/590f781e-7bd6-41de-b31c-0d0dfd930f43/first-image-650f0ddf44444149501690.png"
+    },
+    {
+      "car_id": "toy-09",
+      "brand": "Toyota",
+      "model_name": "Corolla Cross",
+      "sub_model": "HEV Premium",
+      "price": 1094000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "ไฮบริด (HEV)",
+      "seats": 5,
+      "highlights": "รถครอบครัวอเนกประสงค์ยอดนิยม ห้องโดยสารกว้างนั่งสบาย ช่วงล่างนุ่มนวล",
+      "image_url": "https://www.toyota.co.th/media/product/series/grades/v/corollacross/32/cd286ca08a1247e35c4f6f5550637cc3a1e62dbc7f1d655ee5ecfc057891f752.webp"
+    },
+    {
+      "car_id": "toy-10",
+      "brand": "Toyota",
+      "model_name": "Corolla Cross",
+      "sub_model": "HEV GR Sport",
+      "price": 1254000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "ไฮบริด (HEV)",
+      "seats": 5,
+      "highlights": "ชุดแต่งสปอร์ตรอบคัน ช่วงล่างปรับจูนแน่นขึ้น พร้อมออปชันความปลอดภัยจัดเต็ม",
+      "image_url": "https://toyotarich.com/wp-content/uploads/2024/02/Corolla-Cross-Platinum-White-Pearl.jpg"
+    },
+    {
+      "car_id": "toy-11",
+      "brand": "Toyota",
+      "model_name": "Veloz",
+      "sub_model": "1.5 Premium",
+      "price": 875000,
+      "body_type": "MPV 7 ที่นั่ง",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 7,
+      "highlights": "รถครอบครัว 7 ที่นั่งเบาะพับได้หลากหลายรูปแบบ แอร์เย็นทั่วคัน ดูแลรักษาง่าย",
+      "image_url": "https://www.toyota.co.th/media/product/series/grades/v/veloz/51/c64c45c4a3e250f2c457758978352dba.png"
+    },
+    {
+      "car_id": "toy-12",
+      "brand": "Toyota",
+      "model_name": "Hilux Revo",
+      "sub_model": "Double Cab Prerunner 2.4 Mid AT",
+      "price": 922000,
+      "body_type": "รถกระบะ",
+      "fuel_type": "น้ำมันล้วน (ดีเซล)",
+      "seats": 5,
+      "highlights": "กระบะยกสูง 4 ประตู ทนทาน บรรทุกหนักสบาย ลุยได้ทุกสภาพถนน ขายต่อราคาไม่ตก",
+      "image_url": "https://toyotarich.com/wp-content/uploads/2020/07/Double-Cab-Z-Edition-4x2-2.4-Mid.webp"
+    },
+    {
+      "car_id": "toy-13",
+      "brand": "Toyota",
+      "model_name": "Fortuner",
+      "sub_model": "2.4 Leader V 2WD",
+      "price": 1530000,
+      "body_type": "SUV / PPV 7 ที่นั่ง",
+      "fuel_type": "น้ำมันล้วน (ดีเซล)",
+      "seats": 7,
+      "highlights": "รถ PPV 7 ที่นั่งโครงสร้างแกร่ง ลุยน้ำลุยทางขรุขระได้มั่นใจ เหมาะเดินทางไกลทั้งครอบครัว",
+      "image_url": "https://www.toyota.co.th/media/product/series/grades/v/fortuner_leader/47/adda89215b4e48a334bd7f1c7697085a69715be2d78ffd76ac450914bd42598c.webp"
+    },
+    {
+      "car_id": "hon-01",
+      "brand": "Honda",
+      "model_name": "City",
+      "sub_model": "1.0 Turbo V",
+      "price": 629000,
+      "body_type": "Eco Car / Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "เครื่องยนต์เทอร์โบอัตราเร่งดี แซงมั่นใจ ห้องโดยสารกว้างขวางที่สุดในกลุ่ม Eco Car",
+      "image_url": "https://www.hondaaccess.co.th/public/img/frontback/city/front.png?v=1782454333"
+    },
+    {
+      "car_id": "hon-02",
+      "brand": "Honda",
+      "model_name": "City",
+      "sub_model": "e:HEV RS",
+      "price": 799000,
+      "body_type": "Eco Car / Sedan",
+      "fuel_type": "ไฮบริด (e:HEV)",
+      "seats": 5,
+      "highlights": "ประหยัดน้ำมันสูงสุดในคลาส ขับนุ่มเงียบแบบรถไฟฟ้า มี Honda SENSING",
+      "image_url": "https://www.checkraka.com/uploaded/logo/ce/ceb6b7d561b466166cf53207885beb3c.webp"
+    },
+    {
+      "car_id": "hon-03",
+      "brand": "Honda",
+      "model_name": "City Hatchback",
+      "sub_model": "1.0 Turbo SV",
+      "price": 679000,
+      "body_type": "Eco Car / Hatchback",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "เบาะนั่ง Ultra Seat พับได้ 4 รูปแบบ ขนของชิ้นใหญ่สะดวก เครื่องแรงขับสนุก",
+      "image_url": "https://cdn-edham.nitrocdn.com/onGmxVdvHHvTJovWBKvLooBouBxGuHoR/assets/images/optimized/rev-5a24f52/vgrouphonda.com/wp-content/uploads/2023/07/Lo1dYYWGjw05DTBfqhrq3fewQBQssvg4-2.webp"
+    },
+    {
+      "car_id": "hon-04",
+      "brand": "Honda",
+      "model_name": "City Hatchback",
+      "sub_model": "e:HEV RS",
+      "price": 799000,
+      "body_type": "Eco Car / Hatchback",
+      "fuel_type": "ไฮบริด (e:HEV)",
+      "seats": 5,
+      "highlights": "อเนกประสงค์สุดๆ พับเบาะเรียบสนิท แรงบิดมอเตอร์ไฟฟ้าทันใจ ประหยัดน้ำมันจัดจ้าน",
+      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmp0UawxmWgGalTdosyVBXtKnPSw-WlLP_qtWjXWSHeZ9uqTdgxutAMsZl&s=10"
+    },
+    {
+      "car_id": "hon-05",
+      "brand": "Honda",
+      "model_name": "Civic",
+      "sub_model": "1.5 Turbo EL+",
+      "price": 1039000,
+      "body_type": "Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ดีไซน์สปอร์ตพรีเมียม เครื่องแรงขับสนุก ระบบความปลอดภัย Honda SENSING ครบครัน",
+      "image_url": "https://hondaotobinhdinh.vn/wp-content/uploads/2018/06/CIVIC-eHEV-do-Copy-e1770378741152.png"
+    },
+    {
+      "car_id": "hon-06",
+      "brand": "Honda",
+      "model_name": "Civic",
+      "sub_model": "e:HEV RS",
+      "price": 1239000,
+      "body_type": "Sedan",
+      "fuel_type": "ไฮบริด (e:HEV)",
+      "seats": 5,
+      "highlights": "แรงและประหยัดในคันเดียว แรงบิด 315 นิวตันเมตร อัตราเร่งเทียบเท่ารถสปอร์ต",
+      "image_url": "https://www.hondaaccess.co.th/public/img/frontback/civic/front.png?v=1785841903"
+    },
+    {
+      "car_id": "hon-07",
+      "brand": "Honda",
+      "model_name": "HR-V",
+      "sub_model": "e:HEV E",
+      "price": 949000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "ไฮบริด (e:HEV)",
+      "seats": 5,
+      "highlights": "SUV ทรงสปอร์ตคูเป้ รุ่นเริ่มต้นที่ได้ขุมพลังไฮบริดและ Honda SENSING ครบ",
+      "image_url": "https://media.yellowpages.co.th/yellowpages/olc/80006259/67e9f9cfb72bf.jpg?itok=6b1915e4"
+    },
+    {
+      "car_id": "hon-08",
+      "brand": "Honda",
+      "model_name": "HR-V",
+      "sub_model": "e:HEV RS",
+      "price": 1179000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "ไฮบริด (e:HEV)",
+      "seats": 5,
+      "highlights": "หลังคากระจก Panoramic ฝาท้ายไฟฟ้า พวงมาลัยแปรผันอัตราทดขับสนุกขึ้น",
+      "image_url": "https://www.hondaaccess.co.th/public/img/frontback/hrv/front.png?v=1781678360"
+    },
+    {
+      "car_id": "hon-09",
+      "brand": "Honda",
+      "model_name": "CR-V",
+      "sub_model": "e:HEV ES 2WD",
+      "price": 1589000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "ไฮบริด (e:HEV)",
+      "seats": 5,
+      "highlights": "SUV ครอบครัวระดับพรีเมียม ห้องโดยสารเงียบและกว้างขวาง ช่วงล่างนุ่มนวลมั่นคง",
+      "image_url": "https://www.checkraka.com/uploaded/logo/34/34258e5044f5fe143e25052aa396c968.webp"
+    },
+    {
+      "car_id": "hon-10",
+      "brand": "Honda",
+      "model_name": "BR-V",
+      "sub_model": "1.5 EL",
+      "price": 973000,
+      "body_type": "MPV 7 ที่นั่ง",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 7,
+      "highlights": "รถครอบครัว 7 ที่นั่งยกสูงสไตล์ SUV ขับง่ายทัศนวิสัยดี มีระบบ Honda SENSING",
+      "image_url": "https://media.yellowpages.co.th/yellowpages/olc/80006259/6315b999e340c.jpg?itok=6b03ef3d"
+    },
+    {
+      "car_id": "maz-01",
+      "brand": "Mazda",
+      "model_name": "Mazda2",
+      "sub_model": "1.3 C (Sedan / Hatchback)",
+      "price": 599000,
+      "body_type": "Eco Car / Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ช่วงล่างคมและเกาะถนนที่สุดในกลุ่ม Eco Car วัสดุภายในดูหรูหราเกินราคา",
+      "image_url": "https://image.makewebcdn.com/makeweb/m_1920x0/loIRFR0Bf/MAZDA_sedan/m2.png"
+    },
+    {
+      "car_id": "maz-02",
+      "brand": "Mazda",
+      "model_name": "Mazda2",
+      "sub_model": "1.3 SP (Sedan / Hatchback)",
+      "price": 730000,
+      "body_type": "Eco Car / Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ออปชันความปลอดภัยครบทั้งเตือนมุมอับสายตา กล้อง 360 องศา และ Cruise Control",
+      "image_url": "https://www.autoexe.co.jp/wp/wp-content/uploads/2023/12/231226_01.jpg"
+    },
+    {
+      "car_id": "maz-03",
+      "brand": "Mazda",
+      "model_name": "Mazda2",
+      "sub_model": "1.5 XDL (ดีเซล)",
+      "price": 830000,
+      "body_type": "Eco Car / Hatchback",
+      "fuel_type": "น้ำมันล้วน (ดีเซล)",
+      "seats": 5,
+      "highlights": "เครื่องยนต์ดีเซลเทอร์โบแรงบิดสูง 250 นิวตันเมตร ขับทางไกลเร่งแซงทันใจและประหยัดมาก",
+      "image_url": "https://cdn.wheel-size.com/thumbs/ed/97/ed97b9a9bfde46ad2f212768318750ae.jpg"
+    },
+    {
+      "car_id": "maz-04",
+      "brand": "Mazda",
+      "model_name": "Mazda3",
+      "sub_model": "2.0 C (Sedan / Fastback)",
+      "price": 979000,
+      "body_type": "Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "เครื่องใหญ่ 2.0 ลิตรตั้งแต่รุ่นเริ่มต้น ภายในหรูหราเทียบเท่ารถยุโรป",
+      "image_url": "https://image.makewebcdn.com/makeweb/m_1920x0/loIRFR0Bf/mazda3_hatchback/m3.png"
+    },
+    {
+      "car_id": "maz-05",
+      "brand": "Mazda",
+      "model_name": "Mazda3",
+      "sub_model": "2.0 SP (Sedan / Fastback)",
+      "price": 1198000,
+      "body_type": "Sedan",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ดีไซน์ระดับรางวัล เครื่องเสียง Bose 12 ลำโพง การขับขี่เป็นหนึ่งเดียวกับคนขับ (Jinba-Ittai)",
+      "image_url": "https://s.isanook.com/au/0/ud/14/70597/032.jpg?ip/resize/w728/q80/jpg"
+    },
+    {
+      "car_id": "maz-06",
+      "brand": "Mazda",
+      "model_name": "CX-3",
+      "sub_model": "2.0 Base Plus",
+      "price": 830000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ครอสโอเวอร์ราคาคุ้มค่า ได้เครื่อง 2.0 ลิตร อัตราเร่งดี คล่องตัวในเมือง",
+      "image_url": "https://www.checkraka.com/uploaded/logo/19/1983c6139a9e94ea49217bfaeeee0ab9.webp"
+    },
+    {
+      "car_id": "maz-07",
+      "brand": "Mazda",
+      "model_name": "CX-3",
+      "sub_model": "2.0 Sport Luxe",
+      "price": 970000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "เบาะหนังกลับ Grand Luxe Suede สปอร์ตพรีเมียม ช่วงล่างหนึบเกาะถนน",
+      "image_url": "https://inwfile.com/s-cx/inakgb.jpg"
+    },
+    {
+      "car_id": "maz-08",
+      "brand": "Mazda",
+      "model_name": "CX-30",
+      "sub_model": "2.0 C",
+      "price": 989000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ครอสโอเวอร์ยอดนิยมของ Mazda ภายในพรีเมียม ขับทางไกลนิ่งมาก",
+      "image_url": "https://media.roddonjai.com/campaign/6.CX-30.png_9b59dcef-f1fb-4e75-b8fe-8ea13aad7203"
+    },
+    {
+      "car_id": "maz-09",
+      "brand": "Mazda",
+      "model_name": "CX-30",
+      "sub_model": "2.0 SP",
+      "price": 1199000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "ซันรูฟไฟฟ้า เครื่องเสียง Bose 12 ลำโพง ระบบความปลอดภัย i-Activsense ครบชุด",
+      "image_url": "https://media.roddonjai.com/campaign/6.CX-30.png_9b59dcef-f1fb-4e75-b8fe-8ea13aad7203"
+    },
+    {
+      "car_id": "maz-10",
+      "brand": "Mazda",
+      "model_name": "CX-5",
+      "sub_model": "2.0 SP",
+      "price": 1499000,
+      "body_type": "SUV / Crossover",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 5,
+      "highlights": "SUV ขนาดกลางช่วงล่างอิสระ 4 ล้อที่เกาะถนนยอดเยี่ยม เหมาะเป็นรถครอบครัวสายขับทางไกล",
+      "image_url": "https://www.checkraka.com/uploaded/logo/a4/a47db2d3c247746f2c5d1478ea06957a.webp"
+    },
+    {
+      "car_id": "maz-11",
+      "brand": "Mazda",
+      "model_name": "CX-8",
+      "sub_model": "2.5 SP Exclusive (6 ที่นั่ง)",
+      "price": 1639000,
+      "body_type": "MPV 7 ที่นั่ง",
+      "fuel_type": "น้ำมันล้วน (เบนซิน)",
+      "seats": 7,
+      "highlights": "SUV 3 แถวระดับพรีเมียม เบาะแถว 2 แบบ Captain Seat แยกอิสระ นั่งสบายระดับผู้บริหาร",
+      "image_url": "https://www.checkraka.com/uploaded/logo/6b/6b37c63e63a9c922d7f7c364721a33c5.webp"
+    },
+    {
+      "car_id": "maz-12",
+      "brand": "Mazda",
+      "model_name": "BT-50",
+      "sub_model": "Double Cab Hi-Racer 2.2 XTR AT",
+      "price": 992000,
+      "body_type": "รถกระบะ",
+      "fuel_type": "น้ำมันล้วน (ดีเซล)",
+      "seats": 5,
+      "highlights": "กระบะยกสูงดีไซน์หรูหราสไตล์ SUV ภายในนั่งสบายเหมือนรถเก๋ง ลุยงานและเดินทางไกลได้ดี",
+      "image_url": "https://www.mazda.co.th/s3fs-public/custom/bt-50/exterior/360-degree/vermilion-latosol-red-52F/BT-50_ZWRN_ZS76RAA_52F_ZFH_EXT_360_06.webp"
+    }
+  ],
+  "saved_matches": [
+    {
+      "match_id": "MCH-001",
+      "user_id": "USR-001",
+      "car_id": "toy-02",
+      "calculated_down_payment": 100000,
+      "calculated_installment": 7993,
+      "installment_months": 72,
+      "match_score": 96
+    },
+    {
+      "match_id": "MCH-002",
+      "user_id": "USR-001",
+      "car_id": "hon-01",
+      "calculated_down_payment": 100000,
+      "calculated_installment": 8560,
+      "installment_months": 72,
+      "match_score": 92
+    },
+    {
+      "match_id": "MCH-003",
+      "user_id": "USR-002",
+      "car_id": "toy-05",
+      "calculated_down_payment": 180000,
+      "calculated_installment": 9854,
+      "installment_months": 72,
+      "match_score": 98
+    },
+    {
+      "match_id": "MCH-004",
+      "user_id": "USR-002",
+      "car_id": "hon-07",
+      "calculated_down_payment": 180000,
+      "calculated_installment": 12443,
+      "installment_months": 72,
+      "match_score": 94
+    },
+    {
+      "match_id": "MCH-005",
+      "user_id": "USR-003",
+      "car_id": "maz-05",
+      "calculated_down_payment": 250000,
+      "calculated_installment": 17973,
+      "installment_months": 60,
+      "match_score": 95
+    },
+    {
+      "match_id": "MCH-006",
+      "user_id": "USR-003",
+      "car_id": "hon-06",
+      "calculated_down_payment": 250000,
+      "calculated_installment": 16003,
+      "installment_months": 72,
+      "match_score": 91
+    },
+    {
+      "match_id": "MCH-007",
+      "user_id": "USR-004",
+      "car_id": "toy-11",
+      "calculated_down_payment": 120000,
+      "calculated_installment": 10718,
+      "installment_months": 84,
+      "match_score": 93
+    },
+    {
+      "match_id": "MCH-008",
+      "user_id": "USR-005",
+      "car_id": "maz-09",
+      "calculated_down_payment": 350000,
+      "calculated_installment": 16096,
+      "installment_months": 60,
+      "match_score": 97
+    },
+    {
+      "match_id": "MCH-009",
+      "user_id": "USR-005",
+      "car_id": "toy-10",
+      "calculated_down_payment": 350000,
+      "calculated_installment": 17138,
+      "installment_months": 60,
+      "match_score": 94
+    },
+    {
+      "match_id": "MCH-010",
+      "user_id": "USR-006",
+      "car_id": "toy-04",
+      "calculated_down_payment": 80000,
+      "calculated_installment": 7652,
+      "installment_months": 84,
+      "match_score": 95
+    },
+    {
+      "match_id": "MCH-011",
+      "user_id": "USR-006",
+      "car_id": "hon-03",
+      "calculated_down_payment": 80000,
+      "calculated_installment": 8504,
+      "installment_months": 84,
+      "match_score": 89
+    },
+    {
+      "match_id": "MCH-012",
+      "user_id": "USR-007",
+      "car_id": "toy-12",
+      "calculated_down_payment": 150000,
+      "calculated_installment": 12491,
+      "installment_months": 72,
+      "match_score": 96
+    },
+    {
+      "match_id": "MCH-013",
+      "user_id": "USR-007",
+      "car_id": "maz-12",
+      "calculated_down_payment": 150000,
+      "calculated_installment": 13624,
+      "installment_months": 72,
+      "match_score": 91
+    },
+    {
+      "match_id": "MCH-014",
+      "user_id": "USR-008",
+      "car_id": "toy-13",
+      "calculated_down_payment": 400000,
+      "calculated_installment": 21423,
+      "installment_months": 60,
+      "match_score": 97
+    },
+    {
+      "match_id": "MCH-015",
+      "user_id": "USR-008",
+      "car_id": "maz-11",
+      "calculated_down_payment": 400000,
+      "calculated_installment": 20048,
+      "installment_months": 72,
+      "match_score": 94
+    }
+  ]
+}
